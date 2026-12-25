@@ -1,0 +1,16 @@
+Sneha Rao
+Final-year B.E. Electronics and Communication
+
+SKILLS
+C, C++, Embedded C, Arduino, ESP32, UART, I2C, SPI, Verilog, Multisim
+
+PROJECTS
+Smart Irrigation System - Arduino-based soil moisture monitoring with relay-controlled water pump.
+Smart Attendance Tracker - Verilog FSM design with testbench simulation.
+IoT Weather Station - ESP32 reading temperature and humidity sensors, sending data to AWS IoT.
+
+EXPERIENCE
+4-day industry training on ESP32, sensors and AWS cloud.
+
+EDUCATION
+B.E. Electronics and Communication, expected 2027

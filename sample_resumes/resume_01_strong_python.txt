@@ -1,0 +1,19 @@
+Aarav Mehta
+Final-year B.E. Computer Science | Bengaluru
+
+SUMMARY
+Python-focused student who builds and ships small web tools and APIs.
+
+SKILLS
+Python, SQL (PostgreSQL, SQLite), Flask, REST APIs, Git/GitHub, Streamlit, pandas, scikit-learn
+
+PROJECTS
+Expense Tracker API - Built a REST API in Flask with SQLite; 12 endpoints, JWT login, unit tests with pytest. Code on GitHub with 40+ commits.
+Student Marks Dashboard - Streamlit app that reads CSV data, runs SQL queries and plots results.
+House Price Predictor - Trained a regression model with scikit-learn; reached R2 of 0.82 on a public dataset.
+
+EXPERIENCE
+Python Intern, local startup (3 months) - Wrote scripts to clean customer data and automated a weekly report, saving about 3 hours per week.
+
+EDUCATION
+B.E. Computer Science, expected 2027

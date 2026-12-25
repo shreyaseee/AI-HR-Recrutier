@@ -1,0 +1,16 @@
+Vikram Joshi
+Senior Java Developer, 7 years experience
+
+SKILLS
+Java, Spring Boot, Hibernate, MySQL, Jenkins, Maven, Python (basic scripting)
+
+EXPERIENCE
+Senior Java Developer, enterprise software company (2018-2024)
+- Led a team of 5 building banking backend services in Spring Boot.
+- Designed REST APIs serving 2 million requests per day.
+- Optimised MySQL queries, reducing response time by 35 percent.
+
+2024-2026: Career break.
+
+EDUCATION
+B.E. Computer Science

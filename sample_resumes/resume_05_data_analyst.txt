@@ -1,0 +1,17 @@
+Kabir Singh
+Data Analyst, 2 years experience
+
+SKILLS
+Python (pandas, numpy, matplotlib), SQL, Power BI, Excel (VBA), basic statistics
+
+EXPERIENCE
+Data Analyst, retail analytics firm (2 years)
+- Wrote SQL queries on a 5 million row sales database to build weekly performance reports.
+- Built Power BI dashboards used by the regional sales team.
+- Automated Excel reporting with VBA, cutting manual work by 50 percent.
+
+PROJECTS
+Customer Churn Analysis - pandas and matplotlib analysis on telecom data with a summary for non-technical readers.
+
+EDUCATION
+B.Sc. Statistics

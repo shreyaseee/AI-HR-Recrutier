@@ -1,0 +1,16 @@
+Diya Nair
+Pre-final-year B.Tech Information Science
+
+SKILLS
+Python, Git, HTML, CSS, basic Flask
+
+PROJECTS
+Quiz App - Python command-line quiz game with score saving to a text file.
+Portfolio Website - Static site using HTML and CSS, hosted on GitHub Pages.
+Weather Fetcher - Python script that calls a public weather API and prints the forecast.
+
+EXPERIENCE
+No professional experience. Completed an online Python course.
+
+EDUCATION
+B.Tech Information Science, expected 2028
