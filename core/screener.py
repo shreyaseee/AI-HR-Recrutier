@@ -1,3 +1,4 @@
+import time
 from core.llm import ask_llm
 from core.schemas import CandidateEvaluation
 
@@ -50,5 +51,6 @@ def rank_candidates(jd: str, resumes: dict, w_skills: float = 0.6, w_exp: float 
             results.append(evaluate_candidate(jd, text, label, w_skills, w_exp))
         except Exception as e:
             failed.append((label, str(e)))
+        time.sleep(1)
     results.sort(key=lambda r: r.overall_score, reverse=True)
     return results, failed

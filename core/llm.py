@@ -19,14 +19,15 @@ def _get_key():
 
 client = genai.Client(api_key=_get_key())
 
-MODELS = [MODEL, "gemini-2.5-flash-lite"]   # backup model if the first one is overloaded
+MODEL = "gemini-3.5-flash-lite"
+MODELS = [MODEL, "gemini-flash-latest", "gemini-3.5-flash"]   # tried in turn if one is busy   # backup model if the first one is overloaded
 
 
-def ask_llm(prompt: str, retries: int = 4) -> dict:
-    """Send a prompt, retry when the server is busy, and return a Python dict."""
+def ask_llm(prompt: str, retries: int = 6) -> dict:
+    """Send a prompt, rotate models and retry when the server is busy."""
     last_error = None
     for attempt in range(retries):
-        model = MODELS[0] if attempt < 2 else MODELS[-1]   # last tries use the backup
+        model = MODELS[attempt % len(MODELS)]     # a different model on each try
         try:
             response = client.models.generate_content(
                 model=model,
@@ -41,5 +42,5 @@ def ask_llm(prompt: str, retries: int = 4) -> dict:
             return json.loads(text)
         except Exception as e:
             last_error = e
-            time.sleep(2 * (attempt + 1))   # wait 2s, 4s, 6s... then try again
+            time.sleep(3 * (attempt + 1))         # wait 3s, 6s, 9s...
     raise last_error
