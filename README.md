@@ -3,7 +3,6 @@
 An AI agent that helps recruiters screen resumes faster and publish job postings, built for the SuperKreatives Buildathon.
 
 **Live demo:** https://68snnn9cdy7mgyrbajsxzt.streamlit.app/
-**Demo video:** ADD_VIDEO_LINK_HERE
 
 ## The problem
 
