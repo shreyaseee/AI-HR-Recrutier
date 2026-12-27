@@ -19,16 +19,27 @@ def _get_key():
 
 client = genai.Client(api_key=_get_key())
 
-def ask_llm(prompt: str) -> dict:
-    """Send a prompt and get back a Python dict (the model is told to reply in JSON)."""
-    response = client.models.generate_content(
-        model=MODEL,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            temperature=0.2,   # low = more consistent scoring
-        ),
-    )
-    text = response.text.strip()
-    text = text.replace("```json", "").replace("```", "").strip()
-    return json.loads(text)
+MODELS = [MODEL, "gemini-2.5-flash-lite"]   # backup model if the first one is overloaded
+
+
+def ask_llm(prompt: str, retries: int = 4) -> dict:
+    """Send a prompt, retry when the server is busy, and return a Python dict."""
+    last_error = None
+    for attempt in range(retries):
+        model = MODELS[0] if attempt < 2 else MODELS[-1]   # last tries use the backup
+        try:
+            response = client.models.generate_content(
+                model=model,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    temperature=0.2,
+                ),
+            )
+            text = response.text.strip()
+            text = text.replace("```json", "").replace("```", "").strip()
+            return json.loads(text)
+        except Exception as e:
+            last_error = e
+            time.sleep(2 * (attempt + 1))   # wait 2s, 4s, 6s... then try again
+    raise last_error
