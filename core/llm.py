@@ -7,8 +7,17 @@ from google.genai import types
 load_dotenv()
 
 MODEL = "gemini-3.5-flash-lite"   # change only this line if the model name changes
-client = genai.Client(api_key=os.getenv("API_KEY"))
+def _get_key():
+    key = os.getenv("API_KEY")
+    if key:
+        return key
+    try:
+        import streamlit as st
+        return st.secrets["API_KEY"]
+    except Exception:
+        return None
 
+client = genai.Client(api_key=_get_key())
 
 def ask_llm(prompt: str) -> dict:
     """Send a prompt and get back a Python dict (the model is told to reply in JSON)."""
